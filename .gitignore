@@ -1,0 +1,29 @@
+.venv/
+.ruff_cache/
+.mypy_cache/
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 密钥和本地覆盖配置
+.env
+.env.*
+!.env.example
+
+# 小说转剧本生成物
+.novel2script/
+artifacts/
+output/
+/tmp/
+
+# 原著与人工拆分卷属于本地生产资料，绝不能进入版本库或发布包
+novels/
+
+# 工作区根目录中的原著文本
+/*.txt

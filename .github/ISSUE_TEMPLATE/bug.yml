@@ -1,0 +1,42 @@
+name: 缺陷报告
+description: 报告可复现的 Novel2Script 行为问题
+title: "[缺陷] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: 提交前请移除 API Key、小说原文、模型输入、生成剧本和个人数据。
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      placeholder: 例如 0.2.0 或提交哈希
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      placeholder: 例如 Windows 11、Python 3.12、uv 0.10.6
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 最小复现步骤
+      description: 请使用原创或合成内容构造最小示例。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为与脱敏日志
+    validations:
+      required: true

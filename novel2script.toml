@@ -1,0 +1,26 @@
+[project]
+name = "星港余烬电影改编"
+language = "zh-CN"
+
+[model]
+model_id = "deepseek-v4-pro"
+base_url = "https://api.deepseek.com"
+temperature = 0.2
+creative_temperature = 0.7
+max_retries = 3
+retry_base_seconds = 1.5
+request_timeout_seconds = 300
+
+[adaptation]
+films = "auto"
+max_films = 3
+runtime_minutes = 110
+structure = "three_act"
+
+[processing]
+chunk_chars = 16000
+chunk_overlap_chars = 500
+reduce_batch_chars = 80000
+concurrency = 6
+min_concurrency = 2
+concurrency_recovery_successes = 12
