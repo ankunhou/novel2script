@@ -1,0 +1,133 @@
+[project]
+name = "novel2script"
+version = "0.2.0"
+description = "面向中文长篇小说的电影剧本改编 CLI"
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Andy (ankunhou)" }]
+keywords = ["screenplay", "novel", "adaptation", "cli", "deepseek"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "License :: OSI Approved :: MIT License",
+    "Natural Language :: Chinese (Simplified)",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Text Processing",
+]
+dependencies = [
+    "agno>=2.0.0",
+    "openai>=1.99.0",
+    "pydantic>=2.11.0",
+    "pydantic-settings>=2.10.0",
+    "pypdf>=6.14.2",
+    "reportlab>=5.0.0",
+    "rich>=14.0.0",
+    "typer>=0.16.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/ankunhou/novel2script"
+Documentation = "https://github.com/ankunhou/novel2script/tree/main/docs"
+Repository = "https://github.com/ankunhou/novel2script"
+Issues = "https://github.com/ankunhou/novel2script/issues"
+
+[project.scripts]
+n2s = "novel2script.cli:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build]
+# 构建采用显式白名单；原著、密钥、运行状态和生成物不得进入 wheel/sdist。
+exclude = [
+    "/.env",
+    "/.novel2script",
+    "/AGENTS.md",
+    "/artifacts",
+    "/dist",
+    "/docs",
+    "/novels",
+    "/output",
+    "/tmp",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/novel2script"]
+
+[tool.hatch.build.targets.sdist]
+only-include = [
+    ".env.example",
+    ".gitattributes",
+    ".gitignore",
+    "CHANGELOG.md",
+    "CODE_OF_CONDUCT.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "README.md",
+    "SECURITY.md",
+    "pyproject.toml",
+    "src/novel2script",
+    "tests",
+    "uv.lock",
+]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.18.0",
+    "pytest>=8.4.0",
+    "pytest-cov>=6.2.0",
+    "ruff>=0.12.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+# RUF001-RUF003 会把规范的中文标点误判为“易混淆字符”。本项目以中文为第一语言。
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+pythonpath = ["src"]
+markers = [
+    "integration: 需要显式授权和真实外部模型的集成测试",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["novel2script"]
+
+[tool.coverage.report]
+fail_under = 75
+show_missing = true
+skip_covered = true
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+no_implicit_optional = true
+plugins = ["pydantic.mypy"]
+show_error_codes = true
+warn_redundant_casts = true
+warn_unused_ignores = true

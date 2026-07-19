@@ -1,0 +1,131 @@
+{
+  "suite_id": "departure-choice-v1",
+  "description": "用离乡选择场景比较忠实度、连续性、对白和真实篇幅。",
+  "variants": [
+    {
+      "label": "克制创作",
+      "model_id": "deepseek-v4-pro",
+      "creative_temperature": 0.4,
+      "prompt_label": "current"
+    },
+    {
+      "label": "高创作度",
+      "model_id": "deepseek-v4-pro",
+      "creative_temperature": 0.8,
+      "prompt_label": "current"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "departure-choice-001",
+      "title": "旧信与离乡",
+      "source_excerpt": "清晨，林舟在渡口反复展开父亲留下的旧信。信上只有一句：去灯塔找我。渡船即将离岸，他最终收起退票，踏上跳板。父亲只是失踪，生死未知。",
+      "outline": {
+        "treatment": {
+          "film_number": 1,
+          "title": "归途",
+          "logline": "青年循父亲旧信追查失踪真相。",
+          "theme": "承担",
+          "genre": "剧情冒险",
+          "tone": "克制而紧张",
+          "target_runtime_minutes": 90,
+          "protagonist_goal": "找到失踪的父亲",
+          "central_conflict": "追查真相会动摇他对家庭的认知",
+          "opening_image": "晨雾中的渡口",
+          "inciting_incident": "林舟发现父亲旧信",
+          "midpoint": "确认父亲主动隐藏行踪",
+          "climax": "林舟公开被掩盖的证据",
+          "ending_image": "林舟带着真相重新渡河",
+          "synopsis": "林舟从旧信出发追查父亲失踪真相，并承担公开真相的代价。",
+          "sequences": [
+            {
+              "sequence_number": 1,
+              "act": 1,
+              "title": "离乡",
+              "target_minutes": 25,
+              "objective": "让林舟作出追查决定",
+              "conflict": "恐惧和家庭阻力",
+              "turn": "林舟登上渡船"
+            },
+            {
+              "sequence_number": 2,
+              "act": 2,
+              "title": "追查",
+              "target_minutes": 40,
+              "objective": "寻找父亲踪迹",
+              "conflict": "线索被人隐藏",
+              "turn": "发现旧账本"
+            },
+            {
+              "sequence_number": 3,
+              "act": 3,
+              "title": "归来",
+              "target_minutes": 25,
+              "objective": "公开真相",
+              "conflict": "家族阻止公开",
+              "turn": "林舟承担后果"
+            }
+          ]
+        },
+        "scenes": [
+          {
+            "scene_id": "F01-S001",
+            "sequence_number": 1,
+            "ordinal": 1,
+            "heading": "外景·河湾镇渡口·晨",
+            "target_minutes": 1.5,
+            "characters": ["林舟"],
+            "objective": "决定是否离乡追查父亲",
+            "conflict": "对未知真相的恐惧与渡船即将离岸的时间压力",
+            "revelation": "旧信要求他前往灯塔",
+            "turn": "林舟放弃退票并踏上渡船",
+            "entry_state": "犹豫是否追查",
+            "exit_state": "主动承担并离乡",
+            "source_refs": [
+              {
+                "chunk_id": "GOLD-CH001",
+                "description": "父亲旧信和渡口选择"
+              }
+            ]
+          }
+        ]
+      },
+      "card": {
+        "scene_id": "F01-S001",
+        "sequence_number": 1,
+        "ordinal": 1,
+        "heading": "外景·河湾镇渡口·晨",
+        "target_minutes": 1.5,
+        "characters": ["林舟"],
+        "objective": "决定是否离乡追查父亲",
+        "conflict": "对未知真相的恐惧与渡船即将离岸的时间压力",
+        "revelation": "旧信要求他前往灯塔",
+        "turn": "林舟放弃退票并踏上渡船",
+        "entry_state": "犹豫是否追查",
+        "exit_state": "主动承担并离乡",
+        "source_refs": [
+          {
+            "chunk_id": "GOLD-CH001",
+            "description": "父亲旧信和渡口选择"
+          }
+        ]
+      },
+      "story_context": {
+        "characters": [
+          {
+            "name": "林舟",
+            "goal": "确认父亲是否仍活着",
+            "known_fact": "父亲失踪，生死未知"
+          }
+        ]
+      },
+      "required_fact_groups": [
+        ["旧信", "最旧的那封信", "泛黄的信", "信纸", "父亲的信"],
+        ["开船", "渡船", "跳板"]
+      ],
+      "forbidden_terms": ["父亲已经死亡", "父亲的尸体"],
+      "expected_dialogue_characters": [],
+      "min_total_score": 70
+    }
+  ]
+}
